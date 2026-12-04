@@ -11,9 +11,10 @@ const CHECKOUT_URL    = 'https://pay.lowify.com.br/checkout?product_id=qCTLtK';
 const PRECO           = '12,90';               // preço final, sem "R$"
 const PRECO_UPSELL_DE = '12,90';               // preço riscado de cada opcional
 const PRECO_UPSELL    = '5,10';                // preço de cada opcional
-const PIXEL_ID        = '1856682018790415';          // só os números do Meta Pixel
-const LINK_TERMOS     = '[LINK_TERMOS_DE_USO]';
-const LINK_PRIVACIDADE= '[LINK_POLITICA_DE_PRIVACIDADE]';
+const PIXEL_ID        = '';  // vazio: a Utmify já envia os eventos para o Pixel da Meta 1856682018790415. Só preencha se tirar o Pixel da Utmify.
+const LINK_TERMOS     = 'termos.html';
+const LINK_PRIVACIDADE= 'privacidade.html';
+const UTMIFY_PIXEL_ID = '6b1083c0441f5aa7973f2d68'; // pixel da Utmify
 
 /* Meta Pixel — só carrega depois que o PIXEL_ID for preenchido */
 const PIXEL_ATIVO = /^\d+$/.test(PIXEL_ID);
@@ -26,7 +27,18 @@ if (PIXEL_ATIVO) {
   fbq('init', PIXEL_ID);
   fbq('track', 'PageView');
 }
+
+/* Pixel da Utmify */
+if (UTMIFY_PIXEL_ID) {
+  window.pixelId = UTMIFY_PIXEL_ID;
+  var a = document.createElement('script');
+  a.setAttribute('async', ''); a.setAttribute('defer', '');
+  a.setAttribute('src', 'https://cdn.utmify.com.br/scripts/pixel/pixel.js');
+  document.head.appendChild(a);
+}
 </script>
+<!-- Utmify: guarda as UTMs do anúncio e repassa ao checkout -->
+<script src="https://cdn.utmify.com.br/scripts/utms/latest.js" data-utmify-prevent-xcod-sck data-utmify-prevent-subids async defer></script>
 <title>Férias sem Tela — Matemática Brincando</title>
 <meta name="description" content="Kit em PDF com mais de 200 atividades de matemática para imprimir, separado por idade (3 a 10 anos). 15 minutos por dia de férias longe do celular.">
 <meta name="theme-color" content="#16133a">
