@@ -104,7 +104,6 @@ mark{background:linear-gradient(100deg,transparent 2%,var(--sol) 4%,var(--sol) 9
 .preco small{flex-basis:100%;font-size:.9rem;font-weight:600}
 .sub{font-size:.88rem;margin-top:14px}
 .conta{display:flex;align-items:center;flex-wrap:wrap;gap:10px;margin-top:18px;font-weight:600;font-size:.95rem;color:var(--tinta)}
-.conta b{font:800 1.25rem/1 ui-monospace,Consolas,monospace;background:var(--tinta);color:var(--sol);padding:8px 12px;border-radius:8px;letter-spacing:.06em}
 
 /* 1. Faixa */
 .faixa{background:var(--tinta);color:var(--sol);text-align:center;font:800 .82rem/1.3 var(--corpo);letter-spacing:.12em;text-transform:uppercase;padding:10px 16px}
@@ -191,11 +190,6 @@ mark{background:linear-gradient(100deg,transparent 2%,var(--sol) 4%,var(--sol) 9
 .mesa figure:nth-child(6){transform:rotate(1.2deg)}
 .mesa figure:hover{transform:rotate(0) scale(1.03);z-index:3}
 .mesa figcaption{font:700 clamp(.95rem,3.6vw,1.25rem)/1.15 var(--mao);color:var(--tinta);text-align:center;padding:8px 2px 2px}
-.gratis{max-width:560px;margin:56px auto 0;background:#fff3b0;padding:30px 26px 26px;transform:rotate(-1deg);box-shadow:4px 6px 0 #16133a1f;text-align:center}
-.gratis h3{font-size:1.45rem}
-.gratis p{margin:6px 0 18px;color:var(--tinta)}
-.btn2{display:inline-flex;align-items:center;gap:8px;min-height:50px;padding:10px 22px;font:800 1.05rem/1.1 var(--titulo);color:var(--tinta);text-decoration:none;background:#fff;border:var(--borda);border-radius:12px;box-shadow:3px 3px 0 var(--tinta)}
-.btn2:hover{transform:translate(-1px,-1px);box-shadow:5px 5px 0 var(--tinta)}
 
 /* 8. Benefícios */
 .ben{display:grid;gap:0;margin-top:34px;border-top:var(--borda)}
@@ -316,9 +310,9 @@ footer p{margin-top:6px}
     </div>
     <div class="c">
       <p class="preco"><span class="de">de <s>R$ 47,00</s> por</span><span class="por">R$ <span data-preco></span></span><small>pagamento único</small></p>
-      <a class="btn" href="#oferta">Quero o kit · R$ <span data-preco></span></a>
+      <a class="btn" data-compra id="ctaHero" href="#oferta">Quero o kit · R$ <span data-preco></span></a>
       <p class="sub">Compra segura · PDF no seu e-mail · 7 dias de garantia</p>
-      <p class="conta">Preço de hoje garantido por mais <b data-conta role="timer">00:00:00</b></p>
+      <p class="conta"><span>Comece antes das férias: <strong>o Dia 1 já está pronto.</strong></span></p>
     </div>
   </div>
 </section>
@@ -393,7 +387,7 @@ footer p{margin-top:6px}
     <ol>
       <li><div><h3>Você compra</h3><p>Pagamento único, em ambiente seguro.</p></div></li>
       <li><div><h3>Recebe no e-mail</h3><p>O PDF chega logo após a compra.</p></div></li>
-      <li><div><h3>Imprime a folha do dia</h3><p>Quantas vezes quiser, nas férias e depois delas.</p></div></li>
+      <li><div><h3>Imprime hoje mesmo</h3><p>Quantas vezes quiser, nas férias e depois delas.</p></div></li>
     </ol>
   </div>
 </section>
@@ -412,7 +406,6 @@ footer p{margin-top:6px}
       <figure><img loading="lazy" src="img/atividade-5.webp" width="720" height="1018" alt="Página de atividade: Desafio do Mercadinho, 8 a 10 anos"><figcaption>Mercadinho · 8 a 10</figcaption></figure>
       <figure><img loading="lazy" src="img/atividade-6.webp" width="720" height="1018" alt="Página de atividade: Detetive dos números, 8 a 10 anos"><figcaption>Detetive dos números · 8 a 10</figcaption></figure>
     </div>
-    <div class="gratis fita"><h3>Teste com seu filho antes de comprar</h3><p>São 3 folhas grátis, uma de cada idade. É só imprimir e brincar hoje.</p><a class="btn2" href="folhas-gratis.pdf" target="_blank" rel="noopener">Abrir as folhas grátis ↗</a></div>
     <div class="chamada"><a class="btn" href="#muda">Quero o plano completo</a></div>
   </div>
 </section>
@@ -464,10 +457,10 @@ footer p{margin-top:6px}
         <li>Garantia de 7 dias</li>
       </ul>
       <p class="preco"><span class="de">de <s>R$ 47,00</s> por</span><span class="por">R$ <span data-preco></span></span><small>pagamento único, sem mensalidade</small></p>
-      <p class="conta">Preço de hoje garantido por mais <b data-conta role="timer">00:00:00</b></p>
+      <p class="conta"><span>Garanta antes das férias começarem e <strong>imprima o Dia 1 hoje mesmo.</strong></span></p>
       <a class="btn" data-compra id="ctaOferta" href="#oferta">Quero o kit de férias</a>
       <p class="sub">Opcionais no checkout: Jogos Pedagógicos, Jogo de Caligrafia e Inglês para Crianças, por R$ <span data-upsell></span> cada.</p>
-      <p class="selos">Compra segura · Acesso imediato</p>
+      <p class="selos">Compra segura · 7 dias de garantia</p>
     </div>
   </div>
 </section>
@@ -515,7 +508,7 @@ footer p{margin-top:6px}
   </div>
 </footer>
 
-<div class="fixo" id="fixo"><a class="btn" href="#oferta">Quero o kit · R$ <span data-preco></span></a></div>
+<div class="fixo" id="fixo"><a class="btn" data-compra href="#oferta">Quero o kit · R$ <span data-preco></span></a></div>
 
 <script>
 (function(){
@@ -554,18 +547,6 @@ footer p{margin-top:6px}
       }
     });
   });
-
-  /* Contador até a meia-noite de hoje (reinicia a cada dia) */
-  const relogios = $$('[data-conta]');
-  const dois = n => String(n).padStart(2, '0');
-  function tique(){
-    const agora = new Date();
-    const fim = new Date(agora.getFullYear(), agora.getMonth(), agora.getDate() + 1);
-    const s = Math.max(0, Math.floor((fim - agora) / 1000));
-    const t = dois(Math.floor(s / 3600)) + ':' + dois(Math.floor(s % 3600 / 60)) + ':' + dois(s % 60);
-    relogios.forEach(e => e.textContent = t);
-  }
-  tique(); setInterval(tique, 1000);
 
   /* Botão fixo: aparece após o topo e some quando o botão da oferta está na tela */
   const visivel = { hero: true, ctaOferta: false };
